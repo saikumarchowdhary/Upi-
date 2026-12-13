@@ -1,0 +1,6 @@
+{
+  "name": "UPI SmartPay – AI Money Manager",
+  "description": "FinTech money manager combining simulated UPI payments, QR code workflows, expense tracking, monthly budgets, bill splitting, savings goals, and AI financial insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

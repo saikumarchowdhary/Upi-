@@ -1,0 +1,587 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and simulated demo wallet metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "upiHandle": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9._\\-]+@[a-zA-Z0-9]+$"
+        },
+        "demoWalletBalancePaise": {
+          "type": "integer"
+        },
+        "monthlyIncomePaise": {
+          "type": "integer"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "privacyShareAnalytics": {
+          "type": "boolean"
+        },
+        "seededDemoData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "upiHandle",
+        "demoWalletBalancePaise",
+        "monthlyIncomePaise",
+        "notificationsEnabled",
+        "privacyShareAnalytics",
+        "seededDemoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Simulated UPI or expense ledger transaction stored in integer paise.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["debit", "credit"],
+          "maxLength": 10
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "counterpartyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "counterpartyUpi": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Food", "Shopping", "Travel", "Entertainment", "Bills", "Healthcare", "Education", "Income", "Other"],
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Successful", "Failed", "Reversed"],
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "referenceId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "providerMode": {
+          "type": "string",
+          "enum": ["simulated_sandbox"],
+          "maxLength": 30
+        },
+        "txDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "idempotencyKey",
+        "direction",
+        "amountPaise",
+        "counterpartyName",
+        "counterpartyUpi",
+        "category",
+        "status",
+        "referenceId",
+        "providerMode",
+        "txDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "User-tracked income or expense entry in integer paise.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "maxLength": 12
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Food", "Shopping", "Travel", "Entertainment", "Bills", "Healthcare", "Education", "Income", "Other"],
+          "maxLength": 30
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "expenseDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "title",
+        "category",
+        "amountPaise",
+        "expenseDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly spending cap per expense category.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Food", "Shopping", "Travel", "Entertainment", "Bills", "Healthcare", "Education", "Other"],
+          "maxLength": 30
+        },
+        "limitPaise": {
+          "type": "integer"
+        },
+        "monthKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "category",
+        "limitPaise",
+        "monthKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Target savings goal with deadline and accumulated contributions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetPaise": {
+          "type": "integer"
+        },
+        "savedPaise": {
+          "type": "integer"
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "targetPaise",
+        "savedPaise",
+        "targetDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsContribution": {
+      "title": "SavingsContribution",
+      "description": "Contribution entry linked to a SavingsGoal.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "goalId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "goalId",
+        "amountPaise",
+        "createdAt"
+      ]
+    },
+    "SplitGroup": {
+      "title": "SplitGroup",
+      "description": "Bill splitting group with bounded member summary.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "memberNames": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "memberNames",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroupExpense": {
+      "title": "GroupExpense",
+      "description": "Shared expense within a SplitGroup.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "paidBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "totalPaise": {
+          "type": "integer"
+        },
+        "splitMode": {
+          "type": "string",
+          "enum": ["equal", "custom"],
+          "maxLength": 12
+        },
+        "settled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "groupId",
+        "title",
+        "paidBy",
+        "totalPaise",
+        "splitMode",
+        "settled",
+        "createdAt"
+      ]
+    },
+    "Settlement": {
+      "title": "Settlement",
+      "description": "Verified settlement record between friends.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "toName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "amountPaise": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Verified"],
+          "maxLength": 20
+        },
+        "referenceId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "groupId",
+        "fromName",
+        "toName",
+        "amountPaise",
+        "status",
+        "referenceId",
+        "createdAt"
+      ]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "Saved contact / friend for UPI payments and bill splitting.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "upiHandle": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9._\\-]+@[a-zA-Z0-9]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "upiHandle",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and simulated demo wallet state."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User's simulated UPI and payment ledger records."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User's categorized expense and income tracker entries."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User's monthly category budget limits."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User's savings goal definitions and totals."
+    },
+    "/users/{userId}/savingsGoals/{goalId}/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/SavingsContribution" },
+      "description": "Contributions recorded against a user savings goal."
+    },
+    "/users/{userId}/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/SplitGroup" },
+      "description": "Bill splitting groups owned by the user."
+    },
+    "/users/{userId}/groups/{groupId}/expenses/{groupExpenseId}": {
+      "schema": { "$ref": "#/entities/GroupExpense" },
+      "description": "Shared expenses recorded within a split group."
+    },
+    "/users/{userId}/settlements/{settlementId}": {
+      "schema": { "$ref": "#/entities/Settlement" },
+      "description": "Settlement requests and verified settlement records."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/Friend" },
+      "description": "User's saved friends for UPI transfers and bill splitting."
+    }
+  }
+}
